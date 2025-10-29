@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爱你林林</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #fff0f6, #f5f0ff); /* 更浅的浅粉紫渐变 */
+            cursor: pointer;
+            transition: all 0.5s ease;
+        }
+
+        /* 初始状态样式（点击前） */
+        .pre-click {
+            /* 改为覆盖全屏，方便做渐变过渡 */
+            position: absolute;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            opacity: 1;
+            transform: translateY(0);
+            z-index: 5;
+            pointer-events: auto;
+        }
+        .pre-click .heart {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(45deg, #df5757, #e98635);
+            transform: rotate(45deg);
+            position: relative;
+            animation: beat 1.5s infinite ease-in-out;
+            box-shadow: 0 0 30px rgba(234, 115, 115, 0.5);
+            margin: 0 auto;
+        }
+        .pre-click .heart::before, .pre-click .heart::after {
+            content: '';
+            width: 150px;
+            height: 150px;
+            background: inherit;
+            border-radius: 50%;
+            position: absolute;
+            box-shadow: inherit;
+        }
+        .pre-click .heart::before {
+            top: -75px;
+            left: 0;
+        }
+        .pre-click .heart::after {
+            top: 0;
+            left: -75px;
+        }
+        .pre-click .text {
+            position: absolute;
+            top: 120%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Arial', sans-serif;
+            color: #2d3748;
+            font-size: 24px;
+            font-weight: 600;
+            margin-top: 20px;
+            line-height: 1.5; /* 增加行高让两行更清晰 */
+        }
+
+        /* 点击后状态样式：保持在 DOM 中，用透明度过渡显示/隐藏 */
+        .post-click {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            opacity: 0; /* 初始不可见 */
+            transform: translateY(8px);
+            z-index: 4;
+            pointer-events: none; /* 隐藏时禁止交互 */
+        }
+        /* 书信四角的小爱心（用于信纸四角） */
+        .letter { position: absolute; top:50%; left:50%; transform: translate(-50%, -50%); }
+        .corner-heart {
+            width: 18px;
+            height: 18px;
+            background: linear-gradient(45deg, #ee7474, #ed8936);
+            transform: rotate(45deg);
+            position: absolute;
+            box-shadow: 0 0 8px rgba(240,117,117,0.5);
+        }
+        .corner-heart::before, .corner-heart::after {
+            content: '';
+            width: 18px;
+            height: 18px;
+            background: inherit;
+            border-radius: 50%;
+            position: absolute;
+            box-shadow: inherit;
+        }
+        .corner-heart::before { top: -9px; left: 0; }
+        .corner-heart::after  { top: 0; left: -9px; }
+        /* 四角具体位置，留出与信纸边缘的间距 */
+        .corner-heart.top-left    { top: 12px; left: 12px; }
+        .corner-heart.top-right   { top: 12px; right: 12px; }
+        .corner-heart.bottom-left { bottom: 12px; left: 12px; }
+        .corner-heart.bottom-right{ bottom: 12px; right: 12px; }
+
+        /* 心跳动画（复用并调整） */
+        @keyframes beat {
+            0%, 100% {
+                transform: rotate(45deg) scale(1);
+                opacity: 0.9;
+            }
+            25% {
+                transform: rotate(45deg) scale(1.2);
+                opacity: 1;
+            }
+            50% {
+                transform: rotate(45deg) scale(0.9);
+                opacity: 0.8;
+            }
+        }
+
+        /* 点击后切换显示状态 */
+        body.clicked .pre-click {
+            opacity: 0;
+            transform: translateY(-8px) scale(0.99);
+            pointer-events: none;
+        }
+        body.clicked .post-click {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+            z-index: 6; /* 保证在前面 */
+        }
+        /* 点击后用本地图片做背景（覆盖原有渐变），并做垂直滚动动画 */
+        @keyframes bg-scroll {
+            0% { background-position: center 0%; }
+            100% { background-position: center 100%; }
+        }
+        body.clicked {
+            /* 如果你把图片部署在 GitHub Pages，推荐使用 GitHub Pages 的绝对 URL ：
+               把 YOUR-USERNAME 和 YOUR-REPO 替换成你的用户名和仓库名（或者直接用你自己的域名路径） */
+            /* 例：项目页面（https://YOUR-USERNAME.github.io/YOUR-REPO/mygirl） */
+            background-image: url('https://Sunline-C.github.io/mygirl/mygirl.jpg');
+            /* 如果图片位于站点根路径 /mygirl（或在同一站点的 images 文件夹），可改为相对路径 ：
+               background-image: url('/mygirl');
+               或 background-image: url('/images/mygirl.jpg');
+               
+            */
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center 0%;
+            animation: bg-scroll 23s linear infinite;
+            transition: background 0.8s ease;
+            will-change: background-position;
+        }
+    </style>
+</head>
+<body>
+    <!-- 点击前的初始内容（文本改为两行） -->
+    <div class="pre-click">
+        <div class="heart"></div>
+        <div class="text">
+            Love You Forever
+            爱你的阳
+        </div>
+    </div>
+
+    <!-- 点击后的内容（初始隐藏） -->
+    <div class="post-click">
+        <div class="letter">
+            <h1>HELLO HELLO 林林小Bouba～</h1>
+            <p>  今天可是我们在一起的两周年哦，不一样吧，这个可是哥哥精心为你做的噢！！！你可不能嫌弃，哈哈哈哈哈哈。
+不知不觉我家小小宝已经陪伴我两年啦，嘿嘿不管这730天里面我是惹我家小屁屁妞儿生气，还是哄着我家宝宝开心，或是跟我家宝宝平平常常，简简单单，我都感觉非常非常的幸福，不管不管，谁都不能替代我家香香小屁妞，我要跟我家小小宝待在一起每一天，forever 不分开。我要每天每天亲着，爱着我那个傻傻的屁屁妞。</p>  
+            <p style="text-align:right; font-style:italic; margin-top:14px; color:#111111;">爱你的小屁孩孩儿阳</p>
+        </div>
+        <div class="corner-heart top-left"></div>
+        <div class="corner-heart top-right"></div>
+        <div class="corner-heart bottom-left"></div>
+        <div class="corner-heart bottom-right"></div>
+    </div>
+
+    <script>
+        // 等待DOM加载完成
+        document.addEventListener('DOMContentLoaded', function() {
+            const body = document.body;
+            let isClicked = false; // 防止重复点击
+
+            // 监听整个屏幕的点击事件
+            document.addEventListener('click', function() {
+                if (isClicked) return; // 防止重复触发
+                isClicked = true;
+
+                // 给body添加clicked类，切换显示状态
+                body.classList.add('clicked');
+            });
+        });
+    </script>
+</body>
+</html>
